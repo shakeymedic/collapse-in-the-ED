@@ -68,6 +68,10 @@
         }
     </style>
     <link rel="stylesheet" href="tailwind.bundle.css">
+<style id="a11y-fixes">
+/* Accessibility: text contrast of at least 4.5:1 (WCAG 2.2 AA 1.4.3) */
+html .text-slate-500{color:#475569}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800">
 
@@ -221,7 +225,7 @@
                 </div>
                 <div class="accordion-content px-4">
                     <p class="mb-4">This is the most frequent and consequential diagnostic dilemma. A systematic comparison of clinical features is essential.</p>
-                    <div class="overflow-x-auto">
+                    <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table, scroll sideways to see more">
                         <table class="w-full text-left text-sm">
                             <thead class="bg-slate-100 text-slate-700">
                                 <tr>
