@@ -28,17 +28,15 @@
             background-color: #f9fafb;
         }
         .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            display: none; /* also removes closed panels from the Tab order and screen readers */
         }
         .accordion-content.open {
-            max-height: 2000px; /* Adjust as needed */
+            display: block;
             padding-top: 1rem;
             padding-bottom: 1rem;
         }
         .red-flag-banner {
-            background: linear-gradient(to right, #ef4444, #b91c1c);
+            background: linear-gradient(to right, #dc2626, #b91c1c);
         }
         .tag {
             display: inline-block;
@@ -71,6 +69,14 @@
 <style id="a11y-fixes">
 /* Accessibility: text contrast of at least 4.5:1 (WCAG 2.2 AA 1.4.3) */
 html .text-slate-500{color:#475569}
+/* Let long words wrap when text is enlarged; the comparison table scrolls sideways instead */
+main{overflow-wrap:anywhere}
+main table{overflow-wrap:normal}
+html .section-card,html .red-flag-banner{padding:min(1.5rem,6.7vw)}
+/* Text shown in place of the logo if the image cannot load */
+header a[href="https://emevidence.org"]{font-size:min(.75rem,4vw);font-weight:700;line-height:1.2}
+/* Keep jump targets and focused controls clear of the 5rem sticky header */
+html{scroll-padding-top:6rem}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
@@ -80,7 +86,7 @@ html .text-slate-500{color:#475569}
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <div class="flex items-center space-x-4">
-<a href="https://emevidence.org">                    <img src="https://raw.githubusercontent.com/shakeymedic/wmem/main/emevidence_logo.png" alt="EM Evidence logo" width="48" height="48" class="h-12 w-auto" style="height:48px;width:48px;object-fit:contain" onerror="this.style.display='none'"></a>
+<a href="https://emevidence.org">                    <img src="https://raw.githubusercontent.com/shakeymedic/wmem/main/emevidence_logo.png" alt="EM Evidence logo" width="48" height="48" class="h-12 w-auto" style="height:48px;width:48px;object-fit:contain" onerror="this.replaceWith('EM Evidence')"></a>
                     <div>
                          <h1 class="text-xl md:text-2xl font-bold text-slate-900">The Collapsed Patient</h1>
                          <p class="text-sm text-slate-500 hidden sm:block">A Guideline-Based Approach for the UK Emergency Department</p>
@@ -130,11 +136,11 @@ html .text-slate-500{color:#475569}
             <div class="space-y-4">
                 <!-- History -->
                 <div class="border border-slate-200 rounded-lg">
-                    <div class="accordion-header p-4 flex justify-between items-center">
-                        <h3 class="font-semibold text-lg">1. Clinical History: Before, During & After</h3>
+                    <h3 class="font-semibold text-lg"><button type="button" class="accordion-header w-full text-left p-4 flex justify-between items-center" aria-expanded="false" aria-controls="panel-history">
+                        1. Clinical History: Before, During & After
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                    </div>
-                    <div class="accordion-content px-4">
+                    </button></h3>
+                    <div id="panel-history" class="accordion-content px-4">
                         <p class="mb-4">Crucially, obtain history from the patient and any witnesses (phone them!). Pre-hospital paramedic records are vital.</p>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <!-- BEFORE -->
@@ -170,11 +176,11 @@ html .text-slate-500{color:#475569}
 
                 <!-- Examination -->
                 <div class="border border-slate-200 rounded-lg">
-                    <div class="accordion-header p-4 flex justify-between items-center">
-                        <h3 class="font-semibold text-lg">2. Focused Physical Examination</h3>
+                    <h3 class="font-semibold text-lg"><button type="button" class="accordion-header w-full text-left p-4 flex justify-between items-center" aria-expanded="false" aria-controls="panel-examination">
+                        2. Focused Physical Examination
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                    </div>
-                    <div class="accordion-content px-4">
+                    </button></h3>
+                    <div id="panel-examination" class="accordion-content px-4">
                         <ul class="list-disc list-inside space-y-2">
                            <li><strong>Core Components:</strong> Full vital signs, thorough cardiovascular exam, and focused neurological exam.</li>
                            <li><strong>Cardiovascular Assessment:</strong> Actively search for signs of structural heart disease. Listen for murmurs (e.g., aortic stenosis), check for signs of heart failure (raised JVP, oedema, crackles).</li>
@@ -185,11 +191,11 @@ html .text-slate-500{color:#475569}
                 
                 <!-- ECG -->
                 <div class="border border-slate-200 rounded-lg">
-                    <div class="accordion-header p-4 flex justify-between items-center">
-                        <h3 class="font-semibold text-lg">3. The Mandatory 12-Lead ECG</h3>
+                    <h3 class="font-semibold text-lg"><button type="button" class="accordion-header w-full text-left p-4 flex justify-between items-center" aria-expanded="false" aria-controls="panel-ecg">
+                        3. The Mandatory 12-Lead ECG
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                    </div>
-                    <div class="accordion-content px-4">
+                    </button></h3>
+                    <div id="panel-ecg" class="accordion-content px-4">
                          <p class="mb-4">The ECG is mandatory for every patient with TLoC. It provides static clues to intermittent but life-threatening conditions. Any abnormality from the list below is a <span class="font-bold text-red-600">RED FLAG</span> and requires urgent cardiology assessment.</p>
                          <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
                             <li class="flex items-start"><svg class="w-5 h-5 text-red-500 mr-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.707-10.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 001.414 1.414L9 9.414V12a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414l-3-3z" clip-rule="evenodd" /></svg><span>Complete RBBB or LBBB</span></li>
@@ -219,11 +225,11 @@ html .text-slate-500{color:#475569}
             
             <!-- Syncope vs Seizure -->
             <div class="border border-slate-200 rounded-lg mb-4">
-                <div class="accordion-header p-4 flex justify-between items-center">
-                    <h3 class="font-semibold text-lg">Syncope vs. Epileptic Seizure</h3>
+                <h3 class="font-semibold text-lg"><button type="button" class="accordion-header w-full text-left p-4 flex justify-between items-center" aria-expanded="false" aria-controls="panel-seizure">
+                    Syncope vs. Epileptic Seizure
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
-                </div>
-                <div class="accordion-content px-4">
+                </button></h3>
+                <div id="panel-seizure" class="accordion-content px-4">
                     <p class="mb-4">This is the most frequent and consequential diagnostic dilemma. A systematic comparison of clinical features is essential.</p>
                     <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Table, scroll sideways to see more">
                         <table class="w-full text-left text-sm">
@@ -312,7 +318,7 @@ html .text-slate-500{color:#475569}
                  <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.21 3.03-1.742 3.03H4.42c-1.532 0-2.492-1.696-1.742-3.03l5.58-9.92zM10 13a1 1 0 110-2 1 1 0 010 2zm-1.75-5.25a.75.75 0 00-1.5 0v3.5a.75.75 0 001.5 0v-3.5z" clip-rule="evenodd" /></svg>
                  <h2 class="text-3xl font-bold">NICE Red Flags for Urgent Admission</h2>
             </div>
-            <p class="mb-6 opacity-90">The presence of ANY of these features mandates, at minimum, an urgent specialist cardiovascular assessment within 24 hours. In the ED, this usually means admission for monitoring and investigation.</p>
+            <p class="mb-6">The presence of ANY of these features mandates, at minimum, an urgent specialist cardiovascular assessment within 24 hours. In the ED, this usually means admission for monitoring and investigation.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div>
                     <h3 class="font-bold text-lg mb-2 border-b border-red-400 pb-1">History</h3>
@@ -386,20 +392,20 @@ html .text-slate-500{color:#475569}
                 <p class="text-slate-600 mb-4">For the minority who are unstable, rapid intervention guided by standardised algorithms is key.</p>
                  <div class="space-y-2 text-sm">
                      <div class="border border-slate-200 rounded-lg">
-                        <div class="accordion-header p-3"><strong>Unstable Tachyarrhythmia:</strong> Synchronised DC Cardioversion</div>
-                        <div class="accordion-content px-3"><p>Immediate electrical therapy if adverse signs (Shock, Syncope, Myocardial Ischaemia, Heart Failure). Requires procedural sedation.</p></div>
+                        <button type="button" class="accordion-header w-full text-left p-3" aria-expanded="false" aria-controls="panel-tachyarrhythmia"><strong>Unstable Tachyarrhythmia:</strong> Synchronised DC Cardioversion</button>
+                        <div id="panel-tachyarrhythmia" class="accordion-content px-3"><p>Immediate electrical therapy if adverse signs (Shock, Syncope, Myocardial Ischaemia, Heart Failure). Requires procedural sedation.</p></div>
                      </div>
                       <div class="border border-slate-200 rounded-lg">
-                        <div class="accordion-header p-3"><strong>Unstable Bradyarrhythmia:</strong> Atropine & Pacing</div>
-                        <div class="accordion-content px-3"><p>Atropine 500mcg IV (max 3mg). If ineffective, transcutaneous pacing or isoprenaline/adrenaline infusion as a bridge to definitive treatment.</p><p class="mt-1"><strong>Exception:</strong> Do not give atropine to patients with high-degree atrioventricular block and wide QRS. It is ineffective and may worsen the block.</p></div>
+                        <button type="button" class="accordion-header w-full text-left p-3" aria-expanded="false" aria-controls="panel-bradyarrhythmia"><strong>Unstable Bradyarrhythmia:</strong> Atropine & Pacing</button>
+                        <div id="panel-bradyarrhythmia" class="accordion-content px-3"><p>Atropine 500mcg IV (max 3mg). If ineffective, transcutaneous pacing or isoprenaline/adrenaline infusion as a bridge to definitive treatment.</p><p class="mt-1"><strong>Exception:</strong> Do not give atropine to patients with high-degree atrioventricular block and wide QRS. It is ineffective and may worsen the block.</p></div>
                      </div>
                       <div class="border border-slate-200 rounded-lg">
-                        <div class="accordion-header p-3"><strong>Status Epilepticus (>5 mins):</strong> Benzodiazepines then AEDs</div>
-                         <div class="accordion-content px-3"><p><strong>First line:</strong> Lorazepam 4mg IV or Midazolam 10mg buccal. <strong>Second line:</strong> Levetiracetam, Phenytoin, or Valproate. Escalate to ICU for refractory cases.</p></div>
+                        <button type="button" class="accordion-header w-full text-left p-3" aria-expanded="false" aria-controls="panel-status-epilepticus"><strong>Status Epilepticus (>5 mins):</strong> Benzodiazepines then AEDs</button>
+                         <div id="panel-status-epilepticus" class="accordion-content px-3"><p><strong>First line:</strong> Lorazepam 4mg IV or Midazolam 10mg buccal. <strong>Second line:</strong> Levetiracetam, Phenytoin, or Valproate. Escalate to ICU for refractory cases.</p></div>
                      </div>
                       <div class="border border-slate-200 rounded-lg">
-                        <div class="accordion-header p-3"><strong>Unconscious Hypoglycaemia:</strong> IV Glucose / IM Glucagon</div>
-                         <div class="accordion-content px-3"><p>IV Glucose (e.g., 75ml 20%) is treatment of choice. If no IV access, Glucagon 1mg IM. Admit if caused by long-acting oral hypoglycaemic agents (e.g., Gliclazide).</p></div>
+                        <button type="button" class="accordion-header w-full text-left p-3" aria-expanded="false" aria-controls="panel-hypoglycaemia"><strong>Unconscious Hypoglycaemia:</strong> IV Glucose / IM Glucagon</button>
+                         <div id="panel-hypoglycaemia" class="accordion-content px-3"><p>IV Glucose (e.g., 75ml 20%) is treatment of choice. If no IV access, Glucagon 1mg IM. Admit if caused by long-acting oral hypoglycaemic agents (e.g., Gliclazide).</p></div>
                      </div>
                  </div>
             </div>
@@ -447,7 +453,8 @@ html .text-slate-500{color:#475569}
             
             accordions.forEach(accordion => {
                 accordion.addEventListener('click', () => {
-                    const content = accordion.nextElementSibling;
+                    const content = document.getElementById(accordion.getAttribute('aria-controls'));
+                    const topBefore = accordion.getBoundingClientRect().top;
                     const icon = accordion.querySelector('svg');
 
                     // Close all other accordions within the same parent
@@ -455,14 +462,19 @@ html .text-slate-500{color:#475569}
                     if(parent) {
                         parent.querySelectorAll('.accordion-header').forEach(otherAccordion => {
                             if (otherAccordion !== accordion) {
-                                otherAccordion.nextElementSibling.classList.remove('open');
+                                document.getElementById(otherAccordion.getAttribute('aria-controls')).classList.remove('open');
+                                otherAccordion.setAttribute('aria-expanded', 'false');
                                 otherAccordion.querySelector('svg')?.classList.remove('rotate-180');
                             }
                         });
                     }
 
-                    content.classList.toggle('open');
+                    const isOpen = content.classList.toggle('open');
+                    accordion.setAttribute('aria-expanded', String(isOpen));
                     icon?.classList.toggle('rotate-180');
+
+                    // Keep the chosen heading in place when a section above it closes
+                    window.scrollBy(0, accordion.getBoundingClientRect().top - topBefore);
                 });
             });
 
