@@ -63,3 +63,7 @@ All wording changes are in `index.html`. "Sure" means how sure I am that the new
 
 - `index.html`: the wording above
 - `docs/perplexity-clinical-fixes.md`: this report
+
+## Source check by Claude (26 Dec 2026)
+
+Every cited source was read before publishing, and every change matches: RCUK 2025 ALS and the adult tachyarrhythmia algorithm (syncope with severe or ongoing hypotension, severe heart failure with pulmonary oedema, immediately post-ROSC; atropine repeat every 3–5 min to 3 mg; no atropine after heart transplant, use aminophylline), NICE CG109 (over 16s; red flags and 24-hour referral; ECG list including paced rhythm and sustained atrial arrhythmia; specialist referral; first seizure within 2 weeks; no driving while waiting), DVLA Appendix D (unexplained loss of consciousness: 6 months Group 1, 12 months revoked Group 2), NICE NG217 and local status epilepticus guidelines (lorazepam 0.1 mg/kg under 40 kg; count pre-hospital doses), JBDS doses as Jake chose, and RCEMLearning hypoglycaemia (glucagon less effective with sulfonylureas, malnutrition, alcohol; venous or arterial sample in shock; long-acting carbohydrate). JBDS PDFs could not be opened here; the doses match Jake's choice and the UHB guideline that cites JBDS. Nothing dropped.
